@@ -19,7 +19,7 @@ if 'openai_client' not in st.session_state:
 
 DATA_FOLDER = "./su_orgs/"  
 
-chroma_client = chromadb.PersistentClient(path='./ChromaDB_for_HW4')
+chroma_client = chromadb.PersistentClient(path='./ChromaDB_for_SyrOrgFinder')
 collection = chroma_client.get_or_create_collection('HW4Collection')
 
 def extract_text_from_html(html_path):
