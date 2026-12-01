@@ -90,14 +90,14 @@ def load_html_files_to_collection(folder_path, collection):
 
     return loaded_files
 
-if 'HW4_VectorDB' not in st.session_state:
+if 'SyrOrgFinder_VectorDB' not in st.session_state:
     if collection.count() == 0:
         with st.spinner("Building vector database from student org pages..."):
             loaded = load_html_files_to_collection(DATA_FOLDER, collection)
             st.sidebar.success(f"Loaded {len(loaded)} org pages ({collection.count()} chunks) into ChromaDB.")
-    st.session_state.HW4_VectorDB = collection
+    st.session_state.SyrOrgFinder_VectorDB = collection
 
-collection = st.session_state.HW4_VectorDB
+collection = st.session_state.SyrOrgFinder_VectorDB
 
 st.title("iSchool Student Organizations Chatbot")
 
@@ -151,7 +151,7 @@ if prompt:
         st.error("OpenAI API key was not found. Please add openai_api_key to Streamlit secrets.")
         st.stop()
 
-    st.session_state.hw4_messages.append({"role": "user", "content": prompt})
+    st.session_state.syrorgfinder_messages.append({"role": "user", "content": prompt})
     with st.chat_message("user"):
         st.write(prompt)
 
@@ -173,7 +173,7 @@ if prompt:
         )
     }
 
-    conversation_buffer = st.session_state.hw4_messages[-10:]
+    conversation_buffer = st.session_state.syrorgfinder_messages[-10:]
     conversation = [system_prompt] + conversation_buffer
 
     try:
@@ -185,7 +185,7 @@ if prompt:
             )
             response = st.write_stream(stream)
 
-        st.session_state.hw4_messages.append({"role": "assistant", "content": response})
+        st.session_state.syrorgfinder_messages.append({"role": "assistant", "content": response})
 
     except Exception as e:
         st.error(f"OpenAI API error: {e}")
