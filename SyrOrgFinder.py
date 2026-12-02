@@ -1,14 +1,15 @@
 import streamlit as st
-from openai import OpenAI
+from openai import OpenAI  # type: ignore[reportMissingImports]
 import sys
 import os
 from pathlib import Path
+from html.parser import HTMLParser
 from bs4 import BeautifulSoup
 
 __import__('pysqlite3')
 sys.modules['sqlite3'] = sys.modules.pop('pysqlite3')
 
-import chromadb
+import chromadb  # type: ignore[reportMissingImports]
 
 if 'openai_client' not in st.session_state:
     try:
