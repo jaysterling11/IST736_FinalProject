@@ -112,10 +112,10 @@ st.write(
 st.sidebar.header("Chatbot Settings")
 st.sidebar.write("Model: gpt-5-mini")
 
-if "hw4_messages" not in st.session_state:
-    st.session_state.hw4_messages = []
+if "syrorgfinder_messages" not in st.session_state:
+    st.session_state.syrorgfinder_messages = []
 
-for message in st.session_state.hw4_messages:
+for message in st.session_state.syrorgfinder_messages:
     with st.chat_message(message["role"]):
         st.write(message["content"])
 
@@ -186,7 +186,7 @@ if prompt:
             )
             response = st.write_stream(stream)
 
-        st.session_state.syrorgfinder_messages.append({"role": "assistant", "content": response})
+            st.session_state.syrorgfinder_messages.append({"role": "assistant", "content": response})
 
     except Exception as e:
         st.error(f"OpenAI API error: {e}")
